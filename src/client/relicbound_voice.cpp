@@ -1,4 +1,5 @@
 // Relicbound native in-game Push-to-Talk (OpenAL-Soft capture -> HTTP WAV upload)
+// Hold F4 in-game (even while NPC Dialogue is open) to capture 16kHz PCM WAV and POST to Voice Hub.
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
 #include "client/relicbound_voice.h"
