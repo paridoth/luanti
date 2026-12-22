@@ -12,6 +12,7 @@
 #include "hud_element.h"
 #include "log_internal.h"
 #include "client/renderingengine.h"
+#include "client/relicbound_voice.h"
 
 static const std::array input_settings = {
 	"keyboard_camera_speed",
@@ -227,6 +228,10 @@ bool MyEventReceiver::OnEvent(const SEvent &event)
 
 	// This is separate from other keyboard handling so that it also works in menus.
 	if (event.EventType == EET_KEY_INPUT_EVENT) {
+		if (event.KeyInput.Key == irr::KEY_F4) {
+			relicbound_voice_set_ptt(event.KeyInput.PressedDown);
+			return true;
+		}
 		KeyPress keyCode(event.KeyInput);
 
 		if (keySettingHasMatch("keymap_fullscreen", keyCode)) {

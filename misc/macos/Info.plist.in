@@ -22,5 +22,7 @@
 	<string>public.app-category.games</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Relicbound uses your microphone for native in-game Push-to-Talk voice chat with AI NPCs.</string>
 </dict>
 </plist>

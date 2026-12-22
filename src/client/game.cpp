@@ -55,6 +55,7 @@
 #if USE_SOUND
 	#include "client/sound/sound_openal.h"
 #endif
+#include "client/relicbound_voice.h"
 
 typedef s32 SamplerLayer_t;
 
@@ -393,6 +394,7 @@ Game::Game() :
 
 Game::~Game()
 {
+	relicbound_voice_shutdown();
 	delete client;
 	soundmaker.reset();
 	sound_manager.reset();
@@ -3397,6 +3399,8 @@ void Game::updateFrame(ProfilerGraph *graph, RunStats *stats, f32 dtime,
 	ZoneScoped;
 	TimeTaker tt_update("Game::updateFrame()");
 	LocalPlayer *player = client->getEnv().getLocalPlayer();
+	if (player)
+		relicbound_voice_step(dtime, player->getName(), chat_backend);
 
 	/*
 		Fog range
